@@ -1,0 +1,4 @@
+# Parent ignores README.md, *.log and build output; submission text stays visible.
+!README.md
+__pycache__/
+.tools/
