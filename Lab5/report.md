@@ -38,7 +38,9 @@ stateDiagram-v2
 
 Никакие проверяемые требования не добавлены как INVAR/TRANS-ограничения.
 Все три отношения переходов тотальны: тупиков нет, включая недостижимый s3.
-Это подтверждено `check_fsm` в [логах графов](results/original.graph.txt).
+Это подтверждено `check_fsm`; лог создаётся запуском NuSMV в
+`results/nusmv/original.graph.txt`. Подробные логи и трейсы не включены в Git;
+команды их получения приведены в [README](README.md).
 
 ## 2. Свойства
 
@@ -81,8 +83,8 @@ P4 и P5 отражают разные требования, хотя на эт�
 Проверены original, fixed и faulty в обоих инструментах. В каждой модели
 все пять LTL-ответов совпали. CTL P6 оставлена только в NuSMV:
 original=false, fixed=false, faulty=true. Логи полной проверки NuSMV,
-включая CTL: [original](results/ab/original.nusmv-full.txt),
-[fixed](results/ab/fixed.nusmv-full.txt), [faulty](results/ab/faulty.nusmv-full.txt).
+включая CTL: `results/ab/original.nusmv-full.txt`,
+`results/ab/fixed.nusmv-full.txt`, `results/ab/faulty.nusmv-full.txt`.
 
 ### Сопоставление моделей и формул
 
@@ -133,16 +135,18 @@ POR выключен из-за X, BITSTATE не задан. `-a` включае�
 
 | Модель | Инструмент (P1–P5) | Ответы | Время, с | Пик RSS, КиБ | Трассы |
 |---|---|---|---:|---:|---|
-| original | NuSMV BDD | T T T F F | 0.00 | 19204 | значения state, отметка цикла |
-| original | Spin full, POR off | T T T F F | 0.00 | 4876 | trail + replay с номерами строк |
-| fixed | NuSMV BDD | T T T T T | 0.00 | 18872 | значения state, отметка цикла |
-| fixed | Spin full, POR off | T T T T T | 0.00 | 4872 | trail + replay с номерами строк |
-| faulty | NuSMV BDD | F T T F F | 0.00 | 19256 | значения state, отметка цикла |
+| original | NuSMV BDD | T T T F F | 0.00 | 19088 | значения state, отметка цикла |
+| original | Spin full, POR off | T T T F F | 0.00 | 4832 | trail + replay с номерами строк |
+| fixed | NuSMV BDD | T T T T T | 0.00 | 18996 | значения state, отметка цикла |
+| fixed | Spin full, POR off | T T T T T | 0.00 | 4876 | trail + replay с номерами строк |
+| faulty | NuSMV BDD | F T T F F | 0.00 | 19348 | значения state, отметка цикла |
 | faulty | Spin full, POR off | F T T F F | 0.00 | 4876 | trail + replay с номерами строк |
 
-Исходные числа, команды, версии и SHA256:
-[summary.json](results/ab/summary.json); таблица при новом прогоне
-автоматически обновляется в [comparison.md](results/ab/comparison.md).
+Компактные результаты, версии, параметры и SHA256 моделей:
+[results.json](summary/results.json); таблица при новом прогоне
+автоматически обновляется в [comparison.md](summary/comparison.md).
+Точные команды, пути и подробные логи сохраняются локально в
+`results/ab/summary.json` и остальных файлах `results/ab/`.
 Память здесь — RSS всего процесса с библиотеками и рабочими структурами,
 а не только размер графа. Spin дополнительно печатает собственный объём
 структур поиска (около 2.73 МБ при выбранных -w/-m). Его счётчики относятся
@@ -173,14 +177,14 @@ NuSMV сразу выводит значения state и начало цикл�
 и присваивание имеют один номер шага, что видно в replay.
 
 Сохранены все пять контрпримеров Spin для основных моделей, например
-[original P4](results/ab/spin/original/P4_response.replay.txt) и
-[faulty P1](results/ab/spin/faulty/P1_no_error.replay.txt).
+`results/ab/spin/original/P4_response.replay.txt` и
+`results/ab/spin/faulty/P1_no_error.replay.txt`.
 Для fixed все пять LTL-свойств истинны, trails не требуется.
 
 Дополнительно на временных копиях fixed заменены s2→s0 на s2→s1 для P2
 и s0→s1 на s0→s2 для P3. Spin обнаружил оба нарушения X:
-[контроль P2](results/ab/next-controls/P2_ack_then_idle/P2_ack_then_idle.replay.txt),
-[контроль P3](results/ab/next-controls/P3_idle_then_req/P3_idle_then_req.replay.txt).
+`results/ab/next-controls/P2_ack_then_idle/P2_ack_then_idle.replay.txt`,
+`results/ab/next-controls/P3_idle_then_req/P3_idle_then_req.replay.txt`.
 Эти копии не меняют три основные модели и не входят в измерения таблицы.
 Они проверяют, что формулы следующего шага действительно работают.
 

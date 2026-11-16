@@ -100,11 +100,12 @@ def check_spin(spin, name, work, logs):
 def main():
     global TIME
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--spin', default=str(ROOT/'.tools/Spin-version-6.5.2/Src/spin'))
-    parser.add_argument('--nusmv', default=str(ROOT/'.tools/NuSMV-2.7.1-linux64/bin/NuSMV'))
+    parser.add_argument('--spin', default=os.environ.get('SPIN', 'spin'))
+    parser.add_argument('--nusmv', default=os.environ.get('NUSMV', 'NuSMV'))
     parser.add_argument('--gcc', default='gcc')
     parser.add_argument('--time', default='time')
     parser.add_argument('--output', type=Path, default=ROOT/'results/ab')
+    parser.add_argument('--summary', type=Path, default=ROOT/'summary')
     args = parser.parse_args()
     require(platform.system() == 'Linux', 'This measurement recipe targets Linux')
     binaries = {}
@@ -180,6 +181,38 @@ def main():
     print('X negative controls: OK (both violations detected)', flush=True)
     (out/'summary.json').write_text(json.dumps(data, ensure_ascii=False, indent=2)+'\n')
     (out/'comparison.md').write_text('\n'.join(rows)+'\n')
+    # Only this compact, path-independent snapshot belongs in version control.
+    compact = {
+        'versions': {
+            'spin': next(line for line in (out/'spin-version.txt').read_text().splitlines()
+                         if line.startswith('Spin Version')),
+            'nusmv': next(line.removeprefix('*** This is ') for line in
+                          (out/'original.nusmv-full.txt').read_text().splitlines()
+                          if line.startswith('*** This is NuSMV')),
+            'time': next(line for line in (out/'time-version.txt').read_text().splitlines()
+                         if line.startswith('time (GNU Time)')),
+        },
+        'spin_flags': data['spin_flags'], 'nusmv_flags': data['nusmv_flags'],
+        'measurement': data['measurement'],
+        'models': {},
+        'next_controls_violations_detected': {
+            entry['property']: not entry['holds'] for entry in data['next_controls']},
+    }
+    for row in data['runs']:
+        compact['models'][row['model']] = {
+            'smv_sha256': row['smv_sha256'], 'pml_sha256': row['pml_sha256'],
+            'nusmv_results': row['nusmv_full']['results'],
+            'spin_results': {name: entry['holds'] for name, entry in row['spin'].items()},
+            'agrees': row['agrees'],
+            'nusmv_ltl_wall_seconds': row['nusmv_ltl']['wall_seconds'],
+            'nusmv_ltl_max_rss_kib': row['nusmv_ltl']['max_rss_kib'],
+            'spin_total_wall_seconds': row['spin_total_wall_seconds'],
+            'spin_max_rss_kib': row['spin_max_rss_kib'],
+        }
+    summary_dir = args.summary.resolve()
+    summary_dir.mkdir(parents=True, exist_ok=True)
+    (summary_dir/'results.json').write_text(json.dumps(compact, ensure_ascii=False, indent=2)+'\n')
+    (summary_dir/'comparison.md').write_text('\n'.join(rows)+'\n')
 
 
 if __name__ == '__main__':

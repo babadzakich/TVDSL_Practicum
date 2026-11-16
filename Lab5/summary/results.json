@@ -1,0 +1,88 @@
+{
+  "versions": {
+    "spin": "Spin Version 6.5.2 -- 6 December 2019",
+    "nusmv": "NuSMV 2.7.1 (compiled on Mon Sep 29 15:48:16 2025)",
+    "time": "time (GNU Time) 1.10"
+  },
+  "spin_flags": "gcc -O2 -DNOREDUCE; pan -a -N NAME -m10000 -w18; no -f, no BITSTATE",
+  "nusmv_flags": "BDD default; no BMC; no fairness",
+  "measurement": "GNU time -f %x/%e/%M; wall includes process startup; excludes compilation; RSS in KiB",
+  "models": {
+    "original": {
+      "smv_sha256": "37d3021b74129877dd7b282c77486f3828ad9e2338cd3faf0b47e1e5f9d497b9",
+      "pml_sha256": "ca044e4799950689f48793ef3571742a304fdb02e09e37060257bf0c02071637",
+      "nusmv_results": {
+        "P6_error_reachable": false,
+        "P1_no_error": true,
+        "P2_ack_then_idle": true,
+        "P3_idle_then_req": true,
+        "P4_response": false,
+        "P5_recurring_ack": false
+      },
+      "spin_results": {
+        "P1_no_error": true,
+        "P2_ack_then_idle": true,
+        "P3_idle_then_req": true,
+        "P4_response": false,
+        "P5_recurring_ack": false
+      },
+      "agrees": true,
+      "nusmv_ltl_wall_seconds": 0.0,
+      "nusmv_ltl_max_rss_kib": 19088,
+      "spin_total_wall_seconds": 0.0,
+      "spin_max_rss_kib": 4832
+    },
+    "fixed": {
+      "smv_sha256": "8e671c643e58db0830b5e21374e7bb21dde1198c41ea2021c0ff432b865ad7e6",
+      "pml_sha256": "f66a35a79a7683f0d7c0cc0adde366fab2af6c346394dffee8d53279b8dda262",
+      "nusmv_results": {
+        "P6_error_reachable": false,
+        "P1_no_error": true,
+        "P2_ack_then_idle": true,
+        "P3_idle_then_req": true,
+        "P4_response": true,
+        "P5_recurring_ack": true
+      },
+      "spin_results": {
+        "P1_no_error": true,
+        "P2_ack_then_idle": true,
+        "P3_idle_then_req": true,
+        "P4_response": true,
+        "P5_recurring_ack": true
+      },
+      "agrees": true,
+      "nusmv_ltl_wall_seconds": 0.0,
+      "nusmv_ltl_max_rss_kib": 18996,
+      "spin_total_wall_seconds": 0.0,
+      "spin_max_rss_kib": 4876
+    },
+    "faulty": {
+      "smv_sha256": "da68ea3db6680342eaca90231e1e51912f4ddc2299db65c5f4d0e62b58acd6c3",
+      "pml_sha256": "a9c2bad857d7171943dfa4027d27e1eb40773d61a3587e22ab7618508b4808ba",
+      "nusmv_results": {
+        "P6_error_reachable": true,
+        "P1_no_error": false,
+        "P2_ack_then_idle": true,
+        "P3_idle_then_req": true,
+        "P4_response": false,
+        "P5_recurring_ack": false
+      },
+      "spin_results": {
+        "P1_no_error": false,
+        "P2_ack_then_idle": true,
+        "P3_idle_then_req": true,
+        "P4_response": false,
+        "P5_recurring_ack": false
+      },
+      "agrees": true,
+      "nusmv_ltl_wall_seconds": 0.0,
+      "nusmv_ltl_max_rss_kib": 19348,
+      "spin_total_wall_seconds": 0.0,
+      "spin_max_rss_kib": 4876
+    }
+  },
+  "next_controls_violations_detected": {
+    "P2_ack_then_idle": true,
+    "P3_idle_then_req": true
+  }
+}
