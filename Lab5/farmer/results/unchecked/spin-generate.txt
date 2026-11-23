@@ -1,0 +1,9 @@
+$ '/home/kubicl/Рабочий стол/NSU/tvpol/Lab5/.tools/Spin-version-6.5.2/Src/spin' -DUNCHECKED=1 -a crossing.pml
+ltl P1_goat_safe: [] (! (((wolf==goat)) && ((farmer!=goat))))
+ltl P2_cabbage_safe: [] (! (((goat==cabbage)) && ((farmer!=goat))))
+ltl P3_goal_stable: [] ((! ((((farmer) && (wolf)) && (goat)) && (cabbage))) || ([] ((((farmer) && (wolf)) && (goat)) && (cabbage))))
+ltl P4_finish_from_last_trip: [] ((! ((((! (farmer)) && (wolf)) && (! (goat))) && (cabbage))) || (<> ((((farmer) && (wolf)) && (goat)) && (cabbage))))
+  the model contains 4 never claims: P4_finish_from_last_trip, P3_goal_stable, P2_cabbage_safe, P1_goat_safe
+  only one claim is used in a verification run
+  choose which one with ./pan -a -N name (defaults to -N P1_goat_safe)
+  or use e.g.: spin -search -ltl P1_goat_safe crossing.pml

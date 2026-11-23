@@ -1,0 +1,2 @@
+$ '/home/kubicl/Рабочий стол/NSU/tvpol/Lab5/.tools/Spin-version-6.5.2/Src/spin' -V
+Spin Version 6.5.2 -- 6 December 2019

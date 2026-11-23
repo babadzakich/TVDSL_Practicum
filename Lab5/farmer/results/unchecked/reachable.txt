@@ -1,0 +1,101 @@
+*** This is NuSMV 2.7.1 (compiled on Mon Sep 29 15:48:16 2025)
+*** Enabled addons are: compass
+*** For more information on NuSMV see <http://nusmv.fbk.eu>
+*** or email to <nusmv-users@list.fbk.eu>.
+*** Please report bugs to <Please report bugs to <nusmv-users@fbk.eu>>
+
+*** Copyright (c) 2010-2025, Fondazione Bruno Kessler
+
+*** This version of NuSMV is linked to the CUDD library version 2.4.1
+*** Copyright (c) 1995-2004, Regents of the University of Colorado
+
+*** This version of NuSMV is linked to the MiniSat SAT solver. 
+*** See http://minisat.se/MiniSat.html
+*** Copyright (c) 2003-2006, Niklas Een, Niklas Sorensson
+*** Copyright (c) 2007-2010, Niklas Sorensson
+
+NuSMV > NuSMV > 
+##########################################################
+The transition relation is total: No deadlock state exists
+##########################################################
+NuSMV > ######################################################################
+system diameter: 6
+reachable states: 15 (2^3.90689) out of 16 (2^4)
+  ------- State    1 ------
+  farmer = FALSE
+  wolf = FALSE
+  goat = TRUE
+  cabbage = TRUE
+  ------- State    2 ------
+  farmer = FALSE
+  wolf = FALSE
+  goat = FALSE
+  cabbage = TRUE
+  ------- State    3 ------
+  farmer = FALSE
+  wolf = FALSE
+  goat = TRUE
+  cabbage = FALSE
+  ------- State    4 ------
+  farmer = FALSE
+  wolf = FALSE
+  goat = FALSE
+  cabbage = FALSE
+  ------- State    5 ------
+  farmer = FALSE
+  wolf = TRUE
+  goat = FALSE
+  cabbage = TRUE
+  ------- State    6 ------
+  farmer = FALSE
+  wolf = TRUE
+  goat = FALSE
+  cabbage = FALSE
+  ------- State    7 ------
+  farmer = FALSE
+  wolf = TRUE
+  goat = TRUE
+  cabbage = FALSE
+  ------- State    8 ------
+  farmer = TRUE
+  wolf = TRUE
+  goat = TRUE
+  cabbage = TRUE
+  ------- State    9 ------
+  farmer = TRUE
+  wolf = FALSE
+  goat = TRUE
+  cabbage = TRUE
+  ------- State   10 ------
+  farmer = TRUE
+  wolf = TRUE
+  goat = FALSE
+  cabbage = TRUE
+  ------- State   11 ------
+  farmer = TRUE
+  wolf = FALSE
+  goat = FALSE
+  cabbage = TRUE
+  ------- State   12 ------
+  farmer = TRUE
+  wolf = TRUE
+  goat = TRUE
+  cabbage = FALSE
+  ------- State   13 ------
+  farmer = TRUE
+  wolf = FALSE
+  goat = TRUE
+  cabbage = FALSE
+  ------- State   14 ------
+  farmer = TRUE
+  wolf = TRUE
+  goat = FALSE
+  cabbage = FALSE
+  ------- State   15 ------
+  farmer = TRUE
+  wolf = FALSE
+  goat = FALSE
+  cabbage = FALSE
+  -------------------------
+######################################################################
+NuSMV > 

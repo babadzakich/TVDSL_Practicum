@@ -1,0 +1,78 @@
+$ '/home/kubicl/Рабочий стол/NSU/tvpol/Lab5/.tools/NuSMV-2.7.1-linux64/bin/NuSMV' crossing.smv
+*** This is NuSMV 2.7.1 (compiled on Mon Sep 29 15:48:16 2025)
+*** Enabled addons are: compass
+*** For more information on NuSMV see <http://nusmv.fbk.eu>
+*** or email to <nusmv-users@list.fbk.eu>.
+*** Please report bugs to <Please report bugs to <nusmv-users@fbk.eu>>
+
+*** Copyright (c) 2010-2025, Fondazione Bruno Kessler
+
+*** This version of NuSMV is linked to the CUDD library version 2.4.1
+*** Copyright (c) 1995-2004, Regents of the University of Colorado
+
+*** This version of NuSMV is linked to the MiniSat SAT solver. 
+*** See http://minisat.se/MiniSat.html
+*** Copyright (c) 2003-2006, Niklas Een, Niklas Sorensson
+*** Copyright (c) 2007-2010, Niklas Sorensson
+
+-- specification AG E [ !danger U goal ]   is true
+-- specification EF (danger & EF goal)  is false
+-- as demonstrated by the following execution sequence
+Trace Description: CTL Counterexample 
+Trace Type: Counterexample 
+  -> State: 1.1 <-
+    farmer = FALSE
+    wolf = FALSE
+    goat = FALSE
+    cabbage = FALSE
+    last_trip_ready = FALSE
+    danger = FALSE
+    cabbage_danger = FALSE
+    wolf_danger = FALSE
+    goal = FALSE
+    enforce_safety = TRUE
+-- specification  G !wolf_danger  is true
+-- specification  G !cabbage_danger  is true
+-- specification  G (goal ->  G goal)  is true
+-- specification  G (last_trip_ready ->  F goal)  is false
+-- as demonstrated by the following execution sequence
+Trace Description: LTL Counterexample 
+Trace Type: Counterexample 
+  -> State: 2.1 <-
+    farmer = FALSE
+    wolf = FALSE
+    goat = FALSE
+    cabbage = FALSE
+    last_trip_ready = FALSE
+    danger = FALSE
+    cabbage_danger = FALSE
+    wolf_danger = FALSE
+    goal = FALSE
+    enforce_safety = TRUE
+  -> State: 2.2 <-
+    farmer = TRUE
+    goat = TRUE
+  -> State: 2.3 <-
+    farmer = FALSE
+  -> State: 2.4 <-
+    farmer = TRUE
+    wolf = TRUE
+  -> State: 2.5 <-
+    farmer = FALSE
+    goat = FALSE
+  -> State: 2.6 <-
+    farmer = TRUE
+    cabbage = TRUE
+  -> State: 2.7 <-
+    farmer = FALSE
+    last_trip_ready = TRUE
+  -- Loop starts here
+  -> State: 2.8 <-
+    farmer = TRUE
+    last_trip_ready = FALSE
+  -> State: 2.9 <-
+    farmer = FALSE
+    cabbage = FALSE
+  -> State: 2.10 <-
+    farmer = TRUE
+    cabbage = TRUE

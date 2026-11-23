@@ -1,0 +1,49 @@
+-- FALSE allows a physically possible trip even if it leaves an unsafe bank.
+MODULE main
+
+VAR
+  farmer : boolean;
+  wolf : boolean;
+  goat : boolean;
+  cabbage : boolean;
+
+DEFINE
+  -- FALSE is the left bank and TRUE is the right bank.
+  enforce_safety := TRUE;
+  goal := farmer & wolf & goat & cabbage;
+  wolf_danger := (wolf = goat) & (farmer != goat);
+  cabbage_danger := (goat = cabbage) & (farmer != goat);
+  danger := wolf_danger | cabbage_danger;
+  last_trip_ready := !farmer & wolf & !goat & cabbage;
+
+ASSIGN
+  init(farmer) := FALSE;
+  init(wolf) := FALSE;
+  init(goat) := FALSE;
+  init(cabbage) := FALSE;
+
+-- On arrival, the puzzle ends. Otherwise, cross alone or take one
+-- passenger from the farmer's bank. Other passengers stay in place.
+TRANS
+  (goal & next(farmer) = farmer & next(wolf) = wolf &
+          next(goat) = goat & next(cabbage) = cabbage)
+  |
+  (!goal & next(farmer) = !farmer &
+    (
+      (next(wolf) = wolf & next(goat) = goat & next(cabbage) = cabbage)
+      |
+      (wolf = farmer & next(wolf) = !wolf &
+       next(goat) = goat & next(cabbage) = cabbage)
+      |
+      (goat = farmer & next(wolf) = wolf &
+       next(goat) = !goat & next(cabbage) = cabbage)
+      |
+      (cabbage = farmer & next(wolf) = wolf &
+       next(goat) = goat & next(cabbage) = !cabbage)
+    ) &
+    (!enforce_safety | !(next(wolf_danger) | next(cabbage_danger))))
+
+LTLSPEC NAME P1_goat_safe := G !wolf_danger;
+LTLSPEC NAME P2_cabbage_safe := G !cabbage_danger;
+LTLSPEC NAME P3_goal_stable := G (goal -> G goal);
+LTLSPEC NAME P4_finish_from_last_trip := G (last_trip_ready -> F goal);

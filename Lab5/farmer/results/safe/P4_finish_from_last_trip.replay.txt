@@ -1,0 +1,58 @@
+$ '/home/kubicl/Рабочий стол/NSU/tvpol/Lab5/.tools/Spin-version-6.5.2/Src/spin' -t -k P4_finish_from_last_trip.trail -p -g crossing.pml
+ltl P1_goat_safe: [] (! (((wolf==goat)) && ((farmer!=goat))))
+ltl P2_cabbage_safe: [] (! (((goat==cabbage)) && ((farmer!=goat))))
+ltl P3_goal_stable: [] ((! ((((farmer) && (wolf)) && (goat)) && (cabbage))) || ([] ((((farmer) && (wolf)) && (goat)) && (cabbage))))
+ltl P4_finish_from_last_trip: [] ((! ((((! (farmer)) && (wolf)) && (! (goat))) && (cabbage))) || (<> ((((farmer) && (wolf)) && (goat)) && (cabbage))))
+starting claim 4
+Never claim moves to line 37	[(1)]
+  2:	proc  0 (Crossing:1) crossing.pml:29 (state 11)	[(((!((((farmer&&wolf)&&goat)&&cabbage))&&(goat==farmer))&&((0||(!(farmer)==!(goat)))||((wolf!=!(goat))&&(cabbage!=!(goat))))))]
+  2:	proc  0 (Crossing:1) crossing.pml:31 (state 9)	[farmer = !(farmer)]
+		farmer = 1
+  2:	proc  0 (Crossing:1) crossing.pml:32 (state 10)	[goat = !(goat)]
+		farmer = 1
+		goat = 1
+  4:	proc  0 (Crossing:1) crossing.pml:20 (state 3)	[((!((((farmer&&wolf)&&goat)&&cabbage))&&((0||(!(farmer)==goat))||((wolf!=goat)&&(cabbage!=goat)))))]
+  4:	proc  0 (Crossing:1) crossing.pml:22 (state 2)	[farmer = !(farmer)]
+		farmer = 0
+  6:	proc  0 (Crossing:1) crossing.pml:24 (state 7)	[(((!((((farmer&&wolf)&&goat)&&cabbage))&&(wolf==farmer))&&((0||(!(farmer)==goat))||((!(wolf)!=goat)&&(cabbage!=goat)))))]
+  6:	proc  0 (Crossing:1) crossing.pml:26 (state 5)	[farmer = !(farmer)]
+		farmer = 1
+  6:	proc  0 (Crossing:1) crossing.pml:27 (state 6)	[wolf = !(wolf)]
+		farmer = 1
+		wolf = 1
+  8:	proc  0 (Crossing:1) crossing.pml:29 (state 11)	[(((!((((farmer&&wolf)&&goat)&&cabbage))&&(goat==farmer))&&((0||(!(farmer)==!(goat)))||((wolf!=!(goat))&&(cabbage!=!(goat))))))]
+  8:	proc  0 (Crossing:1) crossing.pml:31 (state 9)	[farmer = !(farmer)]
+		farmer = 0
+  8:	proc  0 (Crossing:1) crossing.pml:32 (state 10)	[goat = !(goat)]
+		farmer = 0
+		goat = 0
+ 10:	proc  0 (Crossing:1) crossing.pml:34 (state 15)	[(((!((((farmer&&wolf)&&goat)&&cabbage))&&(cabbage==farmer))&&((0||(!(farmer)==goat))||((wolf!=goat)&&(!(cabbage)!=goat)))))]
+ 10:	proc  0 (Crossing:1) crossing.pml:36 (state 13)	[farmer = !(farmer)]
+		farmer = 1
+ 10:	proc  0 (Crossing:1) crossing.pml:37 (state 14)	[cabbage = !(cabbage)]
+		farmer = 1
+		cabbage = 1
+ 12:	proc  0 (Crossing:1) crossing.pml:20 (state 3)	[((!((((farmer&&wolf)&&goat)&&cabbage))&&((0||(!(farmer)==goat))||((wolf!=goat)&&(cabbage!=goat)))))]
+ 12:	proc  0 (Crossing:1) crossing.pml:22 (state 2)	[farmer = !(farmer)]
+		farmer = 0
+Never claim moves to line 36	[((!(!((((!(farmer)&&wolf)&&!(goat))&&cabbage)))&&!((((farmer&&wolf)&&goat)&&cabbage))))]
+ 14:	proc  0 (Crossing:1) crossing.pml:20 (state 3)	[((!((((farmer&&wolf)&&goat)&&cabbage))&&((0||(!(farmer)==goat))||((wolf!=goat)&&(cabbage!=goat)))))]
+ 14:	proc  0 (Crossing:1) crossing.pml:22 (state 2)	[farmer = !(farmer)]
+		farmer = 1
+  <<<<<START OF CYCLE>>>>>
+Never claim moves to line 41	[(!((((farmer&&wolf)&&goat)&&cabbage)))]
+ 16:	proc  0 (Crossing:1) crossing.pml:20 (state 3)	[((!((((farmer&&wolf)&&goat)&&cabbage))&&((0||(!(farmer)==goat))||((wolf!=goat)&&(cabbage!=goat)))))]
+ 16:	proc  0 (Crossing:1) crossing.pml:22 (state 2)	[farmer = !(farmer)]
+		farmer = 0
+ 18:	proc  0 (Crossing:1) crossing.pml:20 (state 3)	[((!((((farmer&&wolf)&&goat)&&cabbage))&&((0||(!(farmer)==goat))||((wolf!=goat)&&(cabbage!=goat)))))]
+ 18:	proc  0 (Crossing:1) crossing.pml:22 (state 2)	[farmer = !(farmer)]
+		farmer = 1
+spin: trail ends after 18 steps
+#processes: 1
+		farmer = 1
+		wolf = 1
+		goat = 0
+		cabbage = 1
+ 18:	proc  0 (Crossing:1) crossing.pml:19 (state 17)
+ 18:	proc  - (P4_finish_from_last_trip:1) _spin_nvr.tmp:40 (state 10)
+1 processes created

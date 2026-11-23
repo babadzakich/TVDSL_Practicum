@@ -1,0 +1,23 @@
+$ /usr/bin/spin -DUNCHECKED=1 -t -k P4_eventual_goal.trail -p -g crossing.pml
+ltl P1_goat_safe: [] (! (((wolf==goat)) && ((farmer!=goat))))
+ltl P2_cabbage_safe: [] (! (((goat==cabbage)) && ((farmer!=goat))))
+ltl P3_goal_stable: [] ((! ((((farmer) && (wolf)) && (goat)) && (cabbage))) || ([] ((((farmer) && (wolf)) && (goat)) && (cabbage))))
+ltl P4_eventual_goal: <> ((((farmer) && (wolf)) && (goat)) && (cabbage))
+starting claim 4
+  <<<<<START OF CYCLE>>>>>
+Never claim moves to line 37	[(!((((farmer&&wolf)&&goat)&&cabbage)))]
+  2:	proc  0 (Crossing:1) crossing.pml:19 (state 3)	[((!((((farmer&&wolf)&&goat)&&cabbage))&&((1||(!(farmer)==goat))||((wolf!=goat)&&(cabbage!=goat)))))]
+  2:	proc  0 (Crossing:1) crossing.pml:21 (state 2)	[farmer = !(farmer)]
+		farmer = 1
+  4:	proc  0 (Crossing:1) crossing.pml:19 (state 3)	[((!((((farmer&&wolf)&&goat)&&cabbage))&&((1||(!(farmer)==goat))||((wolf!=goat)&&(cabbage!=goat)))))]
+  4:	proc  0 (Crossing:1) crossing.pml:21 (state 2)	[farmer = !(farmer)]
+		farmer = 0
+spin: trail ends after 4 steps
+#processes: 1
+		farmer = 0
+		wolf = 0
+		goat = 0
+		cabbage = 0
+  4:	proc  0 (Crossing:1) crossing.pml:18 (state 17)
+  4:	proc  - (P4_eventual_goal:1) _spin_nvr.tmp:36 (state 3)
+1 processes created

@@ -1,0 +1,22 @@
+$ '/home/kubicl/Рабочий стол/NSU/tvpol/Lab5/.tools/Spin-version-6.5.2/Src/spin' -DUNCHECKED=1 -t -k P1_goat_safe.trail -p -g crossing.pml
+ltl P1_goat_safe: [] (! (((wolf==goat)) && ((farmer!=goat))))
+ltl P2_cabbage_safe: [] (! (((goat==cabbage)) && ((farmer!=goat))))
+ltl P3_goal_stable: [] ((! ((((farmer) && (wolf)) && (goat)) && (cabbage))) || ([] ((((farmer) && (wolf)) && (goat)) && (cabbage))))
+ltl P4_finish_from_last_trip: [] ((! ((((! (farmer)) && (wolf)) && (! (goat))) && (cabbage))) || (<> ((((farmer) && (wolf)) && (goat)) && (cabbage))))
+starting claim 1
+Never claim moves to line 4	[(1)]
+  2:	proc  0 (Crossing:1) crossing.pml:20 (state 3)	[((!((((farmer&&wolf)&&goat)&&cabbage))&&((1||(!(farmer)==goat))||((wolf!=goat)&&(cabbage!=goat)))))]
+  2:	proc  0 (Crossing:1) crossing.pml:22 (state 2)	[farmer = !(farmer)]
+		farmer = 1
+spin: _spin_nvr.tmp:3, Error: assertion violated
+spin: text of failed assertion: assert(!(!(!(((wolf==goat)&&(farmer!=goat))))))
+Never claim moves to line 3	[assert(!(!(!(((wolf==goat)&&(farmer!=goat))))))]
+spin: trail ends after 3 steps
+#processes: 1
+		farmer = 1
+		wolf = 0
+		goat = 0
+		cabbage = 0
+  3:	proc  0 (Crossing:1) crossing.pml:19 (state 17)
+  3:	proc  - (P1_goat_safe:1) _spin_nvr.tmp:2 (state 6)
+1 processes created
