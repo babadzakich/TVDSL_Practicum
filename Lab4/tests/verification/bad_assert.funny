@@ -1,0 +1,6 @@
+safe_div(x: int, y: int) requires x == 7 and y == 3
+returns r: int ensures true {
+  assume y != 0;
+  r = x / y;
+  assert r * y == x;
+}

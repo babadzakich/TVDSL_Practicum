@@ -1,0 +1,13 @@
+#!/bin/sh
+{
+    IFS= read -r java
+    IFS= read -r frontend
+    IFS= read -r classpath
+} <<'FUNNYJVM_PATHS'
+@Java_JAVA_EXECUTABLE@
+$<TARGET_FILE:funnyir_cli>
+@compiler_jar@:@dependency_classpath@
+FUNNYJVM_PATHS
+
+exec "$java" -Xverify:all "-Dfunny.frontend=$frontend" \
+    -classpath "$classpath" funny.jvm.CompilerMain "$@"

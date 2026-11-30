@@ -1,0 +1,6 @@
+half(x: int, y: int) requires 0 <= x and x <= 100
+returns r: int ensures r >= 0 {
+  assume y == 2;
+  r = x / y;
+  assert r * 2 <= x;
+}

@@ -1,0 +1,7 @@
+add_zero(x: int) returns r: int {
+  r = x + 0;
+}
+
+mul_one(x: int) returns r: int {
+  r = x * 1;
+}
