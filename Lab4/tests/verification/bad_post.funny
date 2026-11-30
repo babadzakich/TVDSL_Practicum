@@ -1,0 +1,4 @@
+incpos(x: int) requires x >= 0
+returns r: int ensures r > x {
+  r = x + 1;
+}

@@ -115,6 +115,38 @@ TEST(CliTest, reports_json_metrics) {
   EXPECT_NE(output.str().find("\"temporaries_after\""), std::string::npos);
 }
 
+TEST(CliTest, exports_optimized_jvm_ir) {
+  std::istringstream input(kValidSource);
+  std::ostringstream output;
+  std::ostringstream error;
+
+  EXPECT_EQ(funnyir::run_cli({"--jvm-ir"}, input, output, error), 0);
+  EXPECT_TRUE(output.str().starts_with("{\"schema_version\":1,\"declaration_order\":"));
+  EXPECT_EQ(output.str().find("\"op\":\"add\""), std::string::npos);
+  EXPECT_TRUE(error.str().empty());
+}
+
+TEST(CliTest, exports_unoptimized_jvm_ir) {
+  std::istringstream input(kValidSource);
+  std::ostringstream output;
+  std::ostringstream error;
+
+  EXPECT_EQ(funnyir::run_cli({"--jvm-ir", "--no-opt"}, input, output, error), 0);
+  EXPECT_NE(output.str().find("\"op\":\"add\""), std::string::npos);
+  EXPECT_TRUE(error.str().empty());
+}
+
+TEST(CliTest, rejects_array_component_of_jvm_tuple_at_source_position) {
+  std::istringstream input("f(a: int[]) returns r: int,\n  b: int[] { r = 0; b = a; }");
+  std::ostringstream output;
+  std::ostringstream error;
+
+  EXPECT_EQ(funnyir::run_cli({"--jvm-ir"}, input, output, error), 1);
+  EXPECT_TRUE(output.str().empty());
+  EXPECT_NE(error.str().find("<stdin>:2:3:"), std::string::npos);
+  EXPECT_NE(error.str().find("JVM ABI"), std::string::npos);
+}
+
 TEST(CliTest, rejects_invalid_source_without_partial_ir) {
   std::istringstream input("f(x: int) returns r: int { r = missing; }");
   std::ostringstream output;

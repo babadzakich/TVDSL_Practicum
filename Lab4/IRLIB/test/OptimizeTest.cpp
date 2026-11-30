@@ -134,6 +134,18 @@ TEST(OptimizeTest, preserves_array_calls_and_loop_execution) {
             std::get<std::vector<std::int32_t>>(after.results.front()));
 }
 
+TEST(OptimizeTest, preserves_local_value_across_loop_backedge) {
+  auto module = lower_source(
+      "f(n: int) returns r: int uses i, x { "
+      "r = 0; i = 0; x = 1; while (i < n) { r = x; x = x + 1; i = i + 1; } }");
+  funnyir::optimize(module, {});
+
+  const auto result = funnyir_test::execute(module, "f", {std::int32_t{3}});
+  ASSERT_FALSE(result.trapped) << result.error;
+  ASSERT_EQ(result.results.size(), 1U);
+  EXPECT_EQ(std::get<std::int32_t>(result.results.front()), 3);
+}
+
 TEST(OptimizeTest, preserves_division_traps) {
   auto original = lower_source("divide(x: int) returns r: int { r = 10 / x; }");
   auto optimized = original;

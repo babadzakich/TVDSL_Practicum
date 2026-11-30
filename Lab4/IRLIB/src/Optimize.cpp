@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "Overloaded.h"
+#include "RegisterAllocation.h"
 
 namespace funnyir {
 namespace {
@@ -232,23 +233,11 @@ void eliminate_dead_code(IrFunction& function) {
     if (metadata_names.contains(value.name)) metadata_uses.insert(value.id);
   }
 
-  std::vector<std::unordered_set<ValueId>> uses_by_block(function.blocks.size());
-  for (const IrBlock& block : function.blocks) {
-    auto& uses = uses_by_block[block.id];
-    for (const IrInstruction& instruction : block.instructions) uses.insert(instruction.uses.begin(), instruction.uses.end());
-    if (const auto* branch = std::get_if<BranchTerm>(&block.terminator)) {
-      uses.insert(branch->uses.begin(), branch->uses.end());
-    } else if (const auto* ret = std::get_if<ReturnTerm>(&block.terminator)) {
-      uses.insert(ret->values.begin(), ret->values.end());
-    }
-  }
-
+  const LivenessResult liveness = analyze_liveness(function);
   for (IrBlock& block : function.blocks) {
     std::unordered_set<ValueId> live = metadata_uses;
-    for (std::size_t other = 0; other < uses_by_block.size(); ++other) {
-      if (other == block.id) continue;
-      live.insert(uses_by_block[other].begin(), uses_by_block[other].end());
-    }
+    const auto& live_out = liveness.live_out[block.id];
+    live.insert(live_out.begin(), live_out.end());
     if (const auto* branch = std::get_if<BranchTerm>(&block.terminator)) {
       live.insert(branch->uses.begin(), branch->uses.end());
     } else if (const auto* ret = std::get_if<ReturnTerm>(&block.terminator)) {

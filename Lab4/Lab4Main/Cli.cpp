@@ -26,6 +26,7 @@ constexpr const char* kUsage = R"(Usage:
   funnyir [OPTIONS] [FILE]          compile FILE (or stdin) to IR
 Options:
   --json                            print versioned JSON before/after IR and metrics
+  --jvm-ir                          print the optimized JSON IR for the JVM backend
   --cfg-dot [DIR]                   write per-function CFG DOT files (default: .)
   --interference-dot [DIR]          write per-function interference DOT files (default: .)
   --no-opt                          disable all local optimizations
@@ -37,6 +38,7 @@ Options:
 
 struct Options {
   bool json = false;
+  bool jvm_ir = false;
   bool cfg_dot = false;
   bool interference_dot = false;
   std::string cfg_dir = ".";
@@ -98,6 +100,8 @@ std::optional<Options> parse_options(const std::vector<std::string>& args, std::
     }
     if (arg == "--json") {
       options.json = true;
+    } else if (arg == "--jvm-ir") {
+      options.jvm_ir = true;
     } else if (arg == "--no-opt") {
       options.optimizations = {false, false, false};
     } else if (arg == "--no-constprop") {
@@ -123,8 +127,33 @@ std::optional<Options> parse_options(const std::vector<std::string>& args, std::
       return std::nullopt;
     }
   }
+  if (options.json && options.jvm_ir) {
+    error << "--json и --jvm-ir нельзя использовать вместе\n";
+    exit_code = 2;
+    return std::nullopt;
+  }
   exit_code = 0;
   return options;
+}
+
+std::vector<funny::Diagnostic> jvm_abi_diagnostics(const funny::Module& module) {
+  std::vector<funny::Diagnostic> diagnostics;
+  for (const auto& decl : module.decls) {
+    const auto* function = std::get_if<funny::Function>(&decl);
+    if (function == nullptr) continue;
+    // Both Funny parameter types use one JVM slot in a static method descriptor.
+    if (function->params.size() > 255) {
+      diagnostics.push_back({function->params[255].pos, "JVM ABI допускает не более 255 параметров"});
+    }
+    if (function->returns.size() < 2) continue;
+    for (const auto& result : function->returns) {
+      if (result.type != funny::TypeKind::Int) {
+        diagnostics.push_back({result.pos, "JVM ABI требует тип int для компонента '" + result.name +
+                                              "' многозначного возврата"});
+      }
+    }
+  }
+  return diagnostics;
 }
 
 std::size_t instruction_count(const IrFunction& function) {
@@ -279,6 +308,18 @@ int run_cli(const std::vector<std::string>& args, std::istream& input, std::ostr
   if (!analyzed.ok()) {
     error << funny::render_diagnostics(label_for(options.input_path), analyzed.diagnostics);
     return 1;
+  }
+  if (options.jvm_ir) {
+    const auto diagnostics = jvm_abi_diagnostics(analyzed.module);
+    if (!diagnostics.empty()) {
+      error << funny::render_diagnostics(label_for(options.input_path), diagnostics);
+      return 1;
+    }
+    auto module = lower(analyzed.module);
+    optimize(module, options.optimizations);
+    if (!write_graphs(options, module, error)) return 2;
+    output << print_ir_json(module) << '\n';
+    return 0;
   }
 
   const IrModule before = lower(analyzed.module);
