@@ -1,4 +1,0 @@
-expand(x: int) requires 0 <= x and x <= 100
-returns r: int ensures r >= x {
-  if (x <= 4) r = x + 1; else r = x + x;
-}

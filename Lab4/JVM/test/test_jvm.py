@@ -11,6 +11,7 @@ from course_cases import ARRAY_CASES, CORE_CASES, COUNTDOWN, ERROR_CASES, origin
 
 launcher, javap, suite, runtime = sys.argv[1:]
 runtime = runtime or os.environ.get("FUNNY_JVM_RUNTIME_CLASSPATH", "")
+EXAMPLES = Path(__file__).with_name("examples")
 
 CORE = """
 positive(x: int) => x >= 0
@@ -224,6 +225,17 @@ public class PojoProbe {
         for flags in ((), ("--no-opt",)):
             self.expect_failure(self.execute("divide", 0, flags=flags), "java.lang.ArithmeticException")
 
+    def test_integer_square_root(self):
+        self.source = EXAMPLES / "integer_square_root.funny"
+        for flags in ((), ("--no-opt",)):
+            for n, expected in ((0, "0"), (15, "3"), (16, "4"), (17, "4")):
+                with self.subTest(n=n, flags=flags):
+                    self.expect_result(self.execute("main", n, flags=flags), expected)
+
+    def test_reverse_array_compiles_with_contracts(self):
+        self.source = EXAMPLES / "reverse_array.funny"
+        self.expect_result(self.compile(), str(self.output / "reverse_array.class"))
+
     def test_source_diagnostics_before_writing_class(self):
         cases = (
             ("f() returns r: int { r = ; }", ""),
@@ -303,6 +315,18 @@ check() requires always() returns r:int ensures false { r = 1; }
 
 
 class ArrayTests(FunnyTest):
+    def test_reverse_array(self):
+        self.source = EXAMPLES / "reverse_array.funny"
+        for options in ((), ("--no-opt",)):
+            flags = ("--runtime-classpath", runtime, *options)
+            for array, size, expected in (
+                ("[5]", 1, "[5]"),
+                ("[1,2,3,4]", 4, "[4,3,2,1]"),
+                ("[0,-2,3,4,5]", 5, "[5,4,3,-2,0]"),
+            ):
+                with self.subTest(array=array, flags=options):
+                    self.expect_result(self.execute("main", array, size, flags=flags), expected)
+
     def test_array_abi_update_and_bounds(self):
         self.source.write_text(ARRAYS)
         for extra in ((), ("--no-opt",)):

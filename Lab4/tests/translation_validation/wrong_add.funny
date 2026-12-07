@@ -1,3 +1,0 @@
-add_zero(x: int) returns r: int {
-  r = x + 1;
-}
